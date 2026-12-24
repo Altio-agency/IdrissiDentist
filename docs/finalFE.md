@@ -22,7 +22,7 @@ Status column: `todo` · `doing` · `done`
 | Playwright + axe config (360/768/1440, light/dark, en/ar projects)                             | MUST  | M    | done   |
 | Scripts: `dev`, `build`, `check`, `setup`, `package`, `build:release`                          | MUST  | M    | done   |
 | `check-i18n` (key parity, `needsTranslation` strict in release)                                | MUST  | S    | done   |
-| `check-leaks` (lorem, example.com, placeholder phones, TODO rule)             | MUST  | S    | done   |
+| `check-leaks` (lorem, example.com, placeholder phones, TODO rule)                              | MUST  | S    | done   |
 | `check-placeholders` (fails `build:release` while any remain)                                  | MUST  | S    | done   |
 | `check-scss` (raw values, `!important`, IDs, tags, physical props, animated props, line count) | MUST  | M    | done   |
 | `env.ts` + `.env.example`, zero secrets for demo, weak-secret refusal in prod                  | MUST  | S    | done   |

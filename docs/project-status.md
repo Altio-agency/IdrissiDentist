@@ -22,17 +22,17 @@ People in the demo: Dr. Salma Idrissi (general dentist, founder, Mon–Sat), Dr.
 
 ## 2. How it is built
 
-| Part      | Choice                                                                                     |
-| --------- | ------------------------------------------------------------------------------------------ |
-| Framework | Next.js 16 (App Router, Turbopack), React 19, TypeScript strict                            |
-| Styling   | SCSS Modules + CSS custom properties (design tokens), no Tailwind                          |
-| Languages | next-intl: `/en`, `/fr`, `/ar` (Arabic is right to left)                                   |
-| Data      | One repository interface: `demoRepo` (demo data, no setup) or `apiRepo` (the clinic API)   |
-| Back end  | `apps/api`: Express, Prisma, PostgreSQL 16, argon2id, sessions, TOTP two-step, roles       |
-| Shared    | `packages/shared`: schemas, availability rules and dates used by both apps                 |
-| Forms     | One zod schema shared by the browser and the server, spam trap, 3-second check, rate limit |
-| Tests     | Vitest (unit), Playwright (browser, at 360 / 768 / 1440), axe (accessibility)              |
-| Photos    | Pexels, graded by our image script, WebP at 640 / 960 / 1440 / 1920                        |
+| Part      | Choice                                                                                            |
+| --------- | ------------------------------------------------------------------------------------------------- |
+| Framework | Next.js 16 (App Router, Turbopack), React 19, TypeScript strict                                   |
+| Styling   | SCSS Modules + CSS custom properties (design tokens), no Tailwind                                 |
+| Languages | next-intl: `/en`, `/fr`, `/ar` (Arabic is right to left)                                          |
+| Data      | One repository interface: `demoRepo` (demo data, no setup) or `apiRepo` (the clinic API)          |
+| Back end  | `apps/api`: Express, Prisma, PostgreSQL 16, argon2id, sessions, TOTP two-step, roles              |
+| Shared    | `packages/shared`: schemas, availability rules and dates used by both apps                        |
+| Forms     | One zod schema shared by the browser and the server, spam trap, 3-second check, rate limit        |
+| Tests     | Vitest (unit), Playwright (browser, at 360 / 768 / 1440), axe (accessibility)                     |
+| Photos    | Pexels, graded by our image script, WebP at 640 / 960 / 1440 / 1920                               |
 | Rules     | `PROJECT_RULES.md` holds every binding rule; `docs/decisions.md` holds every decision (31 so far) |
 
 ## 3. What is done
@@ -175,7 +175,7 @@ Notes on the measurement:
 
 | What                                     | Where                                                                             |
 | ---------------------------------------- | --------------------------------------------------------------------------------- |
-| Project rules                            | `PROJECT_RULES.md`                                                                       |
+| Project rules                            | `PROJECT_RULES.md`                                                                |
 | How to run it                            | `README.md`                                                                       |
 | Decisions                                | `docs/decisions.md`, `docs/decisions-dashboard.md`                                |
 | Back-end LATER list                      | `docs/finalBE.md`                                                                 |

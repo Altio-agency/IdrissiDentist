@@ -80,7 +80,7 @@ The component kit is at `/en/kit` in dev (production: only with `ENABLE_KIT=true
 | `npm run db:up`           | Postgres 16 on port 5433 (Docker, or the embedded copy); then `db:migrate`, `db:seed`, `db:reset-demo` |
 | `npm run jobs`            | Outbox, reminders and retention jobs; `npm run jobs -- outbox` runs one                                |
 | `npm run e2e:admin`       | Dashboard Playwright + axe tests: API + site in API mode on their own database, pinned to a Tuesday    |
-| `npm run leaks`           | Fails on filler text, example domains, template phones                                |
+| `npm run leaks`           | Fails on filler text, example domains, template phones                                                 |
 | `npm run images`          | `apps/web/assets/originals/**` → WebP 640/960/1440/1920 in `public/images`                             |
 | `npm run credits`         | Rebuilds `apps/web/CREDITS` from `assets/credits.json`                                                 |
 | `npm run build:release`   | check + leaks + no placeholders + translations complete + build                                        |
