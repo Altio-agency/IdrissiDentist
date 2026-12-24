@@ -117,7 +117,13 @@ export default async function ManagePage({ params }: PageProps<"/[locale]/appoin
         initial={appt}
         nextTimes={nextTimes}
         window={window}
-        copy={{ manage: m, day: book.day, time: book.time, reference: m.reference }}
+        copy={{
+          manage: m,
+          day: book.day,
+          time: book.time,
+          reference: m.reference,
+          slotTaken: book.review.slotTaken,
+        }}
         statusLabels={statusLabels}
         where={[`${brand.address.street}, ${home.visit.floor}`]}
         call={call}

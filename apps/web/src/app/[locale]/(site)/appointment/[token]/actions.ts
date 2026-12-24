@@ -1,6 +1,7 @@
 "use server";
 
 import { z } from "zod";
+import { brand } from "@/brand.config";
 import { getRepository } from "@/lib/data";
 import type { ChangeResult } from "@/lib/data/repository";
 import { localeSchema, utcInstantSchema } from "@/lib/data/schemas/common";
@@ -56,5 +57,6 @@ export async function rescheduleAppointment(
   const locale = localeSchema.catch("en").parse(rawLocale);
   if (!token.success || !startsAt.success) return { ok: false, reason: "invalid" };
   if (!(await guard())) return { ok: false, reason: "rateLimited" };
+  if (!brand.booking.acceptBookings) return { ok: false, reason: "slotTaken" };
   return toResult(await getRepository().rescheduleByToken(token.data, startsAt.data, locale));
 }

@@ -143,7 +143,7 @@ const content: SiteContent = {
       after: "Après",
       handle: "Comparer avant et après",
       withConsent: "avec accord",
-      demoImages: "Images de démonstration, pas des résultats de patients",
+      demoImages: "Images d'illustration, pas des résultats de patients",
     },
     team: {
       headline: { before: "Les personnes qui ", accent: "prendront soin", after: " de vous" },

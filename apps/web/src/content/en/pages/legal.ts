@@ -31,7 +31,7 @@ export const legal: PagesContent["legal"] = {
         text: "ICE 002847315000062 · IF 40215837 · Patente 50417286",
       },
       { label: "Publication director", text: "Dr. Salma Idrissi" },
-      { label: "Contact", text: "+212 5 39 94 27 18 · contact@cabinet-idrissi.ma" },
+      { label: "Contact", text: "+212 0 00 00 00 00 · contact@idrissi.com" },
       {
         label: "Hosting",
         text: "Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, United States",
@@ -72,7 +72,7 @@ export const legal: PagesContent["legal"] = {
   accessibility: {
     title: "Accessibility",
     text: "We want everyone to be able to use this site. It is built to follow the WCAG 2.1 AA guidelines: readable contrast, keyboard navigation, text alternatives for images, and right-to-left Arabic.",
-    note: "At the clinic: first floor, with a lift. If something on the site or at the clinic is hard for you to use, tell us at contact@cabinet-idrissi.ma or +212 5 39 94 27 18 and we'll help.",
+    note: "At the clinic: first floor, with a lift. If something on the site or at the clinic is hard for you to use, tell us at contact@idrissi.com or +212 0 00 00 00 00 and we'll help.",
   },
 };
 

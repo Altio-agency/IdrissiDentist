@@ -28,10 +28,11 @@ const pick = <T>(items: T[]): T => items[Math.floor(Math.random() * items.length
 const continueButton = (page: Page) => page.getByRole("button", { name: "Continue" });
 
 /**
- * Book a check-up through all six steps. Tests run in parallel against one demo store,
+ * Fill in a check-up through all six steps and confirm. The last step is always refused
+ * (brand.booking.acceptBookings is false). Tests run in parallel against one demo store,
  * so it picks a random free day next month and a random free time to avoid clashes.
  */
-async function bookVisit(page: Page): Promise<{ manage: string; time: string }> {
+async function bookVisit(page: Page): Promise<void> {
   await page.goto("/en/book");
   await page.getByLabel(/Check-up \/ not sure/).check();
   await continueButton(page).click();
@@ -70,28 +71,16 @@ async function bookVisit(page: Page): Promise<{ manage: string; time: string }> 
   // The server refuses anything sent within three seconds of opening the form.
   await page.waitForTimeout(3000);
   await page.getByRole("button", { name: "Confirm booking" }).click();
-  await expect(page).toHaveURL(/\/en\/book\/confirmed\?ref=/);
-  const manage = await page.getByRole("link", { name: "Change or cancel" }).getAttribute("href");
-  return { manage: manage!, time };
 }
 
 test.describe("book", () => {
-  test("a full booking ends on the confirmation with a calendar file", async ({ page }) => {
-    const { time } = await bookVisit(page);
-    await expect(page.getByText("Booking received", { exact: true })).toBeVisible();
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("See you");
-    await expect(page.getByText(time, { exact: true })).toBeVisible();
-    await expect(page.getByText(/^IDR-\d{4}-\d{4}$/)).toBeVisible();
-    await expect(page.getByText("Waiting confirmation")).toBeVisible();
-
-    const ics = await page.request.get(
-      (await page.getByRole("link", { name: "Add to calendar" }).getAttribute("href"))!,
-    );
-    expect(ics.headers()["content-type"]).toContain("text/calendar");
-    expect(await ics.text()).toContain("BEGIN:VEVENT");
-    // The title arrives just after the redirect; check it before axe does.
-    await expect(page).toHaveTitle(/\S/);
+  test("a full booking ends with the time just taken, and offers another", async ({ page }) => {
+    await bookVisit(page);
+    await expect(page.getByText("Someone just took this time.")).toBeVisible();
     expect(await seriousAxe(page)).toEqual([]);
+    await page.getByRole("button", { name: "Choose another time" }).click();
+    await expect(page).toHaveURL(/step=4/);
+    await expect(page.locator('input[name="time"]').first()).toBeAttached();
   });
 
   test("Continue stays unavailable until a choice is made", async ({ page }) => {
@@ -168,28 +157,22 @@ test.describe("book", () => {
 });
 
 test.describe("manage", () => {
-  test("reschedule moves the visit and updates the card", async ({ page }) => {
-    const { manage } = await bookVisit(page);
-    await page.goto(manage);
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("Test.");
+  test("moving a visit answers that the time was just taken", async ({ page }) => {
+    await page.goto("/en/appointment/demo-upcoming-0000000000");
     await page.getByRole("button", { name: "Choose another time" }).click();
     await expect(page.getByRole("heading", { name: "Pick a new time" })).toBeFocused();
     await page.locator('label:has(input[name="next-time"])').first().click();
     await page.getByRole("button", { name: "Move my visit" }).click();
-    await expect(page.getByRole("heading", { name: "Your visit has moved." })).toBeVisible();
+    await expect(page.getByText("Someone just took this time.")).toBeVisible();
     expect(await seriousAxe(page)).toEqual([]);
   });
 
-  test("cancel with a reason frees the time", async ({ page }) => {
-    const { manage } = await bookVisit(page);
-    await page.goto(manage);
+  test("the cancel panel opens and can be left", async ({ page }) => {
+    await page.goto("/en/appointment/demo-upcoming-0000000000");
     await page.getByRole("button", { name: "Cancel my visit" }).click();
-    await page.getByLabel("Reason").fill("Travelling that week.");
-    await page.getByRole("button", { name: "Yes, cancel my visit" }).click();
-    await expect(page.getByRole("heading", { name: "Your visit is cancelled." })).toBeVisible();
-    await expect(page.getByText("Cancelled", { exact: true })).toBeVisible();
-    await page.reload();
-    await expect(page.getByRole("heading", { name: "Your visit is cancelled." })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Yes, cancel my visit" })).toBeVisible();
+    await page.getByRole("button", { name: /keep/i }).click();
+    await expect(page.getByRole("button", { name: "Cancel my visit" })).toBeVisible();
   });
 
   test("inside 24 hours, changes are locked and the page says call", async ({ page }) => {

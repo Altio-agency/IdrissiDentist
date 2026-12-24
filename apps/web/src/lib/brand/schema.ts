@@ -45,6 +45,8 @@ export const brandSchema = z.object({
     cancelCutoffHours: z.number().int().min(1),
     noteMaxLength: z.number().int().max(500),
     firstAvailable: z.boolean(),
+    /** false: the last step always answers "someone just took this time" and saves nothing. */
+    acceptBookings: z.boolean(),
   }),
   features: z.object({
     showBeforeAfter: z.boolean(),

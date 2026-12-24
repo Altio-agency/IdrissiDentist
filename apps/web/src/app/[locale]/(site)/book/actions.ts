@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { brand } from "@/brand.config";
 import { getRepository } from "@/lib/data";
 import { localeSchema } from "@/lib/data/schemas/common";
 import { bookingInputSchema, MIN_FILL_MS } from "@/lib/data/schemas/forms";
@@ -30,6 +31,8 @@ export async function confirmBooking(raw: unknown, rawLocale: unknown): Promise<
   if (!limiter.check(`book:${await clientIp()}`).allowed) {
     return { ok: false, reason: "rateLimited", alternatives: [] };
   }
+
+  if (!brand.booking.acceptBookings) return { ok: false, reason: "slotTaken", alternatives: [] };
 
   const result = await getRepository().createBooking(input.data, locale);
   if (!result.ok) return result;

@@ -16,9 +16,9 @@ export const brand: Brand = {
   defaultLocale: "en",
   timeZone: "Africa/Casablanca",
   contact: {
-    phone: "+212539942718",
-    whatsapp: "+212661483025",
-    email: "contact@cabinet-idrissi.ma",
+    phone: "+212000000000",
+    whatsapp: "+212000000000",
+    email: "contact@idrissi.com",
   },
   address: {
     street: "Immeuble Al Andalous, 48 Boulevard Pasteur",
@@ -40,7 +40,13 @@ export const brand: Brand = {
   languagesSpoken: ["darija", "fr", "ar", "en", "es"],
   insurance: ["AMO/CNSS", "CNOPS", "mutuelles"],
   payment: { onSiteOnly: true, methods: ["cash", "card"] },
-  booking: { windowWeeks: 8, cancelCutoffHours: 24, noteMaxLength: 300, firstAvailable: true },
+  booking: {
+    windowWeeks: 8,
+    cancelCutoffHours: 24,
+    noteMaxLength: 300,
+    firstAvailable: true,
+    acceptBookings: false,
+  },
   features: {
     showBeforeAfter: true,
     showTestimonials: true,

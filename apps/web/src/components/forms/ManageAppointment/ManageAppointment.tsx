@@ -36,6 +36,7 @@ export interface ManageAppointmentProps {
     day: PagesContent["book"]["day"];
     time: PagesContent["book"]["time"];
     reference: string;
+    slotTaken: string;
   };
   statusLabels: Record<StatusKind, string>;
   where: string[];
@@ -105,7 +106,7 @@ export function ManageAppointment({
       }
       // The 24-hour line can pass while the page is open: show the locked state then.
       if (result.reason === "tooLate") setAppt((a) => ({ ...a, state: "locked" }));
-      setError(result.reason === "slotTaken" ? copy.time.none : m.failed);
+      setError(result.reason === "slotTaken" ? copy.slotTaken : m.failed);
     });
   };
 

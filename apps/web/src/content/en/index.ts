@@ -138,7 +138,7 @@ const content: SiteContent = {
       after: "After",
       handle: "Compare before and after",
       withConsent: "with consent",
-      demoImages: "Demo images, not patient results",
+      demoImages: "Illustrative images, not patient results",
     },
     team: {
       headline: { before: "The people who'll ", accent: "look after", after: " you" },
