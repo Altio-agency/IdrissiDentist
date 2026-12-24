@@ -17,7 +17,7 @@ export const DEFAULT_SETTINGS: ClinicSettings = {
     address: "Immeuble Al Andalous, 48 Boulevard Pasteur, 1st floor, 90000 Tangier",
     phone: "+212 0 00 00 00 00",
     whatsapp: "+212 0 00 00 00 00",
-    email: "contact@idrissi.com",
+    email: "contact@idrissi-demo.com",
     instagram: "",
   },
   showBeforeAfter: true,

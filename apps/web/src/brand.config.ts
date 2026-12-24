@@ -18,7 +18,7 @@ export const brand: Brand = {
   contact: {
     phone: "+212000000000",
     whatsapp: "+212000000000",
-    email: "contact@idrissi.com",
+    email: "contact@idrissi-demo.com",
   },
   address: {
     street: "Immeuble Al Andalous, 48 Boulevard Pasteur",
