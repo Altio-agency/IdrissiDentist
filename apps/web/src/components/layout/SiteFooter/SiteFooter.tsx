@@ -134,6 +134,20 @@ export async function SiteFooter({ locale }: SiteFooterProps) {
           </li>
         </ul>
       </Container>
+
+      <Container>
+        <p className={styles.siteFooterDemo}>
+          {t("demoCredit")}{" "}
+          <a
+            href="https://altioagency.com"
+            className={styles.siteFooterDemoLink}
+            target="_blank"
+            rel="noopener"
+          >
+            Altio
+          </a>
+        </p>
+      </Container>
     </footer>
   );
 }
